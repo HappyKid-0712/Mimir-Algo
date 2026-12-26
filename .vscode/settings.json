@@ -1,0 +1,19 @@
+{
+  "gopls": {
+    "build.directoryFilters": [
+      "-cpp",
+      "-ts",
+      "-**/node_modules"
+    ]
+  },
+  "C_Cpp.files.exclude": {
+    "go/**": true,
+    "ts/**": true,
+    "**/node_modules": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/build_*": true,
+    "**/*.dSYM/**": true
+  }
+}

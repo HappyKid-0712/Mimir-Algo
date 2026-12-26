@@ -1,0 +1,9 @@
+.DS_Store
+build_*
+*.out
+*.exe
+*.dSYM/
+.cph/
+node_modules/
+dist/
+*.tsbuildinfo

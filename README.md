@@ -1,0 +1,44 @@
+# Algorithms · 多平台 × 多语言（C++ / Go / TS）统一刷题仓
+
+专为 **Codeforces (`cf`) / 牛客 (`nowcoder`) / LeetCode (`leetcode`) / 洛谷 (`luogu`)** 设计，支持**同一道题用多种语言实现**且互不触发编译器冲突。
+
+---
+
+## 1. 目录结构（为什么语言在第一层、平台在第二层？）
+
+> Go 编译器规定：**同目录不能有两个 `func main()`，也不能把 `.cpp` 和 `.go` 混在同一文件夹**（会触发 cgo 报错）。按 `语言/平台/题号` 对齐镜像，既保证三语言智能提示零报错，又能用完全统一的题号一一对应：
+
+```text
+algorithms/
+├── new.sh                    # 一键开题脚本（自动生成三语言或指定语言模板）
+├── cpp/                      # C++20（已内置 macOS 版 <bits/stdc++.h> 万能头）
+│   └── {cf,nowcoder,leetcode,luogu}/<题号>.cpp
+├── go/                       # Go 1.24（独立 go.mod，每题独立子目录防 main 冲突）
+│   └── {cf,nowcoder,leetcode,luogu}/<题号>/main.go
+└── ts/                       # TypeScript（Node 26 原生直跑，同目录零变量重名冲突）
+    └── {cf,nowcoder,leetcode,luogu}/<题号>.ts
+```
+
+---
+
+## 2. 日常刷题最快工作流
+
+### 第一步：1 秒开题（底部终端 `Ctrl + ~`）
+```zsh
+# 一道题想同时用 C++ / Go / TS 三种语言写：
+./new.sh cf 2050A
+
+# 先只写 C++，写完想再用 Go 刷一遍同一题（不会覆盖已有代码！）：
+./new.sh lg P1001 cpp
+./new.sh lg P1001 go
+
+# 牛客（nk）或 LeetCode（lc，自动切换为函数/类核心代码模板）：
+./new.sh nk BM1 ts
+./new.sh lc 0001_two_sum
+```
+*(或者你手动新建任意 `.cpp` / `.go` / `.ts` 文件，输入 **`acm` 回车** 展开竞赛高速读写模板，输入 **`lc` 回车** 展开 LeetCode 本地调试模板。)*
+
+### 第二步：一键运行与断点调试（三种语言快捷键完全统一！）
+- **`Cmd + R`**：一键编译/运行当前打开的代码文件（底部终端直接粘贴样例输入回车，跑完按 `Ctrl + D` 结束 EOF）。
+- **`F5`**：对当前打开的 C++ / Go / TS 文件直接启动断点单步调试（`F9` 打断点）。
+- **浏览器抓题（CPH 插件）**：在 CF / 洛谷 / 牛客网页点 Competitive Companion 插件图标，选择保存到对应的 `cpp/cf/` 等目录，左侧 CPH 面板自动跑全部样例对比。

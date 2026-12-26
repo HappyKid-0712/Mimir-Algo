@@ -1,0 +1,6 @@
+CompileFlags:
+  Add:
+    - -std=c++20
+    - -Wall
+    - -Wextra
+    - -I/Users/6icko6oy/Developer/algorithms/cpp/include

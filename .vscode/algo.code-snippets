@@ -1,0 +1,130 @@
+{
+  "C++ ACM Fast IO Template": {
+    "scope": "cpp",
+    "prefix": "acm",
+    "description": "CF / 牛客 / 洛谷 C++20 万能头高速读写模板",
+    "body": [
+      "#include <bits/stdc++.h>",
+      "using namespace std;",
+      "using i64 = long long;",
+      "",
+      "void solve() {",
+      "    $0",
+      "}",
+      "",
+      "int main() {",
+      "    ios::sync_with_stdio(false);",
+      "    cin.tie(nullptr);",
+      "    int t = 1;",
+      "    // cin >> t;",
+      "    while (t--) solve();",
+      "    return 0;",
+      "}"
+    ]
+  },
+  "C++ LeetCode Local Debug Template": {
+    "scope": "cpp",
+    "prefix": "lc",
+    "description": "LeetCode C++20 核心代码 + 本地调试模板",
+    "body": [
+      "#include <bits/stdc++.h>",
+      "using namespace std;",
+      "",
+      "class Solution {",
+      "public:",
+      "    $0",
+      "};",
+      "",
+      "int main() {",
+      "    Solution sol;",
+      "    return 0;",
+      "}"
+    ]
+  },
+  "Go ACM Fast IO Template": {
+    "scope": "go",
+    "prefix": "acm",
+    "description": "CF / 牛客 / 洛谷 Go bufio 高速读写防超时模板",
+    "body": [
+      "package main",
+      "",
+      "import (",
+      "\t\"bufio\"",
+      "\t\"fmt\"",
+      "\t\"os\"",
+      ")",
+      "",
+      "func solve(in *bufio.Reader, out *bufio.Writer) {",
+      "\t$0",
+      "}",
+      "",
+      "func main() {",
+      "\tin := bufio.NewReaderSize(os.Stdin, 1<<20)",
+      "\tout := bufio.NewWriterSize(os.Stdout, 1<<20)",
+      "\tdefer out.Flush()",
+      "",
+      "\tt := 1",
+      "\t// fmt.Fscan(in, &t)",
+      "\tfor ; t > 0; t-- {",
+      "\t\tsolve(in, out)",
+      "\t}",
+      "}"
+    ]
+  },
+  "Go LeetCode Local Debug Template": {
+    "scope": "go",
+    "prefix": "lc",
+    "description": "LeetCode Go 核心函数 + 本地调试模板",
+    "body": [
+      "package main",
+      "",
+      "import \"fmt\"",
+      "",
+      "$0",
+      "",
+      "func main() {",
+      "\tfmt.Println(\"ready\")",
+      "}"
+    ]
+  },
+  "TypeScript ACM Fast IO Template": {
+    "scope": "typescript",
+    "prefix": "acm",
+    "description": "CF / 牛客 / 洛谷 TypeScript 极速流式 Token 读取模板",
+    "body": [
+      "import { readFileSync } from \"node:fs\";",
+      "",
+      "const buf = readFileSync(0, \"utf8\");",
+      "let pos = 0;",
+      "function next(): string {",
+      "  while (pos < buf.length && buf.charCodeAt(pos) <= 32) pos++;",
+      "  const start = pos;",
+      "  while (pos < buf.length && buf.charCodeAt(pos) > 32) pos++;",
+      "  return buf.slice(start, pos);",
+      "}",
+      "const nextInt = (): number => Number(next());",
+      "const nextBig = (): bigint => BigInt(next());",
+      "",
+      "const out: string[] = [];",
+      "function solve(): void {",
+      "  $0",
+      "}",
+      "",
+      "let t = 1;",
+      "// t = nextInt();",
+      "while (t--) solve();",
+      "if (out.length) process.stdout.write(out.join(\"\\n\") + \"\\n\");"
+    ]
+  },
+  "TypeScript LeetCode Local Debug Template": {
+    "scope": "typescript",
+    "prefix": "lc",
+    "description": "LeetCode TypeScript 核心函数 + 本地调试模板",
+    "body": [
+      "$0",
+      "",
+      "// 本地测试区（提交 LeetCode 时只复制上方函数即可）",
+      "console.log(\"ready\");"
+    ]
+  }
+}

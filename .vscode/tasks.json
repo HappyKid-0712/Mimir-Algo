@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "clang++: 编译当前 C++20 文件 (带调试符号)",
+      "command": "/usr/bin/clang++",
+      "args": [
+        "-std=c++20",
+        "-g",
+        "-O0",
+        "-Wall",
+        "-I/Users/6icko6oy/Developer/algorithms/cpp/include",
+        "${file}",
+        "-o",
+        "${fileDirname}/build_${fileBasenameNoExtension}"
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
