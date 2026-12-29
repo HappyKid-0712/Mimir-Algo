@@ -3,16 +3,22 @@
     "build.directoryFilters": [
       "-cpp",
       "-ts",
-      "-**/node_modules"
+      "-py",
+      "-**/node_modules",
+      "-**/__pycache__"
     ]
   },
   "C_Cpp.files.exclude": {
     "go/**": true,
     "ts/**": true,
-    "**/node_modules": true
+    "py/**": true,
+    "**/node_modules": true,
+    "**/__pycache__": true
   },
   "files.watcherExclude": {
     "**/node_modules/**": true,
+    "**/__pycache__/**": true,
+    "**/.ruff_cache/**": true,
     "**/build_*": true,
     "**/*.dSYM/**": true
   }

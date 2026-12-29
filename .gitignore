@@ -7,3 +7,7 @@ build_*
 node_modules/
 dist/
 *.tsbuildinfo
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/

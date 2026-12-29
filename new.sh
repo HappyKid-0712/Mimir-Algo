@@ -10,10 +10,11 @@ ROOT_DIR="${0:A:h}"
 NOTES_ALGO_DIR="/Users/6icko6oy/Developer/notes/algo"
 
 if [[ $# -lt 2 ]]; then
-  echo "用法: ./new.sh <平台: cf|nk|lc|lg> <题号/名称> [语言: cpp go ts] [-t 题型目录]"
+  echo "用法: ./new.sh <平台: cf|nk|lc|lg> <题号/名称> [语言: cpp go ts py] [-t 题型目录]"
   echo "示例:"
-  echo "  ./new.sh cf 2050A                     # 三语言齐开，笔记先进 algo/待分类/，做完再按题型归档"
+  echo "  ./new.sh cf 2050A                     # 四语言齐开，笔记先进 algo/待分类/，做完再按题型归档"
   echo "  ./new.sh lc 0015_3sum cpp go -t 双指针 # 指定题型，笔记直接进 algo/双指针/ 并自动打上 双指针 标签"
+  echo "  ./new.sh lc p0001_2sum py             # 后续补写新语言，自动找到已有笔记并追加 Python 代码引用"
   echo "  ./new.sh lg P1001 go                  # 后续补写新语言，自动找到已有笔记并追加 Go 代码引用"
   exit 1
 fi
@@ -46,7 +47,7 @@ case "$RAW_PLAT" in
 esac
 
 if [[ ${#LANGS[@]} -eq 0 ]]; then
-  LANGS=(cpp go ts)
+  LANGS=(cpp go ts py)
 fi
 
 CREATED_FILES=()
@@ -213,8 +214,65 @@ EOF
       append_embed_block "TypeScript" "embed-typescript" "$REL"
       ;;
 
+    py|python|py3)
+      REL="py/$PLAT/${PROB}.py"
+      TARGET="$ROOT_DIR/$REL"
+      mkdir -p "${TARGET:h}"
+      if [[ ! -f "$TARGET" ]]; then
+        if [[ "$PLAT" == "leetcode" ]]; then
+          cat << 'EOF' > "$TARGET"
+from collections import Counter, defaultdict, deque
+from functools import cache
+import bisect
+import heapq
+import math
+from typing import Dict, List, Optional, Set, Tuple
+
+
+class Solution:
+    pass
+
+
+if __name__ == "__main__":
+    sol = Solution()
+    print("ready")
+EOF
+        else
+          cat << 'EOF' > "$TARGET"
+import sys
+
+sys.setrecursionlimit(200000)
+
+
+def solve(it) -> None:
+    pass
+
+
+def main() -> None:
+    data = sys.stdin.read().split()
+    if not data:
+        return
+    it = iter(data)
+    t = 1
+    # t = int(next(it))
+    for _ in range(t):
+        solve(it)
+
+
+if __name__ == "__main__":
+    main()
+EOF
+        fi
+        echo "✅ 已创建 Py : $REL"
+      else
+        echo "⏭️ 已存在(未覆盖): $REL"
+      fi
+      CREATED_FILES+=("$TARGET")
+      append_embed_block "Python" "embed-python" "$REL"
+      ;;
+
     *)
-      echo "⚠️ 未知语言: $L (支持: cpp / go / ts)"
+      echo "⚠️ 未知语言: $L (支持: cpp / go / ts / py)"
       ;;
   esac
 done
@@ -231,6 +289,7 @@ if [[ -d "$NOTES_ALGO_DIR" ]]; then
         cpp|c++)       REL="cpp/$PLAT/${PROB}.cpp";       TITLE="C++";        EL="embed-cpp" ;;
         go|golang)     REL="go/$PLAT/${PROB}/main.go";    TITLE="Go";         EL="embed-go" ;;
         ts|typescript) REL="ts/$PLAT/${PROB}.ts";         TITLE="TypeScript"; EL="embed-typescript" ;;
+        py|python|py3) REL="py/$PLAT/${PROB}.py";         TITLE="Python";     EL="embed-python" ;;
         *) continue ;;
       esac
       if ! grep -q "vault://code/${REL}" "$EXISTING_NOTE"; then

@@ -126,5 +126,61 @@
       "// 本地测试区（提交 LeetCode 时只复制上方函数即可）",
       "console.log(\"ready\");"
     ]
+  },
+  "Python ACM Fast IO Template": {
+    "scope": "python",
+    "prefix": "acm",
+    "description": "CF / 牛客 / 洛谷 Python 3 高速读写防超时模板",
+    "body": [
+      "import sys",
+      "",
+      "sys.setrecursionlimit(200000)",
+      "",
+      "",
+      "def solve(it, out: list[str]) -> None:",
+      "    $0",
+      "    pass",
+      "",
+      "",
+      "def main() -> None:",
+      "    data = sys.stdin.read().split()",
+      "    if not data:",
+      "        return",
+      "    it = iter(data)",
+      "    out: list[str] = []",
+      "    t = 1",
+      "    # t = int(next(it))",
+      "    for _ in range(t):",
+      "        solve(it, out)",
+      "    if out:",
+      "        sys.stdout.write(\"\\n\".join(out) + \"\\n\")",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "    main()"
+    ]
+  },
+  "Python LeetCode Local Debug Template": {
+    "scope": "python",
+    "prefix": "lc",
+    "description": "LeetCode Python 3 核心代码 + 本地调试模板",
+    "body": [
+      "from collections import Counter, defaultdict, deque",
+      "from functools import cache",
+      "import bisect",
+      "import heapq",
+      "import math",
+      "from typing import Dict, List, Optional, Set, Tuple",
+      "",
+      "",
+      "class Solution:",
+      "    $0",
+      "    pass",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "    sol = Solution()",
+      "    print(\"ready\")"
+    ]
   }
 }
