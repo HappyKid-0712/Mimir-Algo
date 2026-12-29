@@ -21,5 +21,6 @@
     "**/.ruff_cache/**": true,
     "**/build_*": true,
     "**/*.dSYM/**": true
-  }
+  },
+  "commentTranslate.hover.enabled": true
 }
